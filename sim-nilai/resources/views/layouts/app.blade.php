@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('simnilai.svg') }}?v=1">
     <title>@yield('judul') | SIMNILAI</title>
     <style>
         body { margin: 0; font-family: Arial, sans-serif; background: #F4F6F8; color: #14213D; }

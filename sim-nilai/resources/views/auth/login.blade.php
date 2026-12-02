@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#10253D">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('simnilai.svg') }}?v=1">
     <title>Masuk | SIMNILAI</title>
     <style>
         * { box-sizing: border-box; }
