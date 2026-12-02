@@ -43,6 +43,21 @@
         .halaman a { color: #0F766E; font-weight: 600; text-decoration: none; }
         .halaman .mati { color: #94A3B8; }
         .kosong { text-align: center; color: #64748B; padding: 24px; }
+        .hero-admin { background: linear-gradient(115deg,#14213D,#0F766E); color: #fff; border-radius: 16px; padding: 26px 30px; margin-bottom: 22px; box-shadow: 0 12px 28px #14213D20; }
+        .hero-admin h1 { color: #fff; margin: 8px 0 4px; font-size: 28px; }
+        .hero-admin p { color: #D8F3EE; margin: 0; }
+        .etiket-admin { color: #99F6E4; font-size: 11px; font-weight: 700; letter-spacing: 1.3px; }
+        .grid-admin { display: grid; grid-template-columns: repeat(3,minmax(180px,1fr)); gap: 15px; }
+        .kartu-admin { position: relative; display: flex; flex-direction: column; gap: 8px; min-height: 150px; padding: 18px; border-radius: 13px; border: 1px solid #E2E8F0; background: #fff; color: #14213D; text-decoration: none; transition: .18s ease; }
+        .kartu-admin:hover,.kartu-admin:focus-visible { transform: translateY(-3px); border-color: #0F766E; box-shadow: 0 10px 25px #14213D12; outline: none; }
+        .ikon-admin { color: #0F766E; font-size: 11px; font-weight: 800; letter-spacing: 1px; }
+        .panah-admin { position: absolute; top: 16px; right: 18px; color: #0F766E; font-size: 20px; }
+        .label-admin { color: #64748B; font-size: 13px; }
+        .kartu-admin strong { font-size: 30px; }
+        .petunjuk-admin { margin-top: auto; color: #0F766E; font-size: 12px; font-weight: 600; }
+        .kartu-catatan { background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; border-radius: 12px; padding: 16px 18px; margin-top: 20px; }
+        @media(max-width:900px) { .sb { width: 190px; } .utama { padding: 24px; } .grid-admin { grid-template-columns: repeat(2,minmax(160px,1fr)); } }
+        @media(max-width:650px) { body { display: block; } .sb { width: 100%; padding: 12px; flex-direction: row; align-items: center; overflow-x: auto; } .sb b { margin: 0 8px 0 0; white-space: nowrap; } .sb a,.sb button { width: auto; white-space: nowrap; } .sb form { margin: 0 0 0 auto; } .utama { padding: 18px 14px; } .grid-admin { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; } .kartu-admin { min-height: 135px; padding: 14px; } .hero-admin { padding: 22px; } }
     </style>
 </head>
 <body>
@@ -52,8 +67,10 @@
         <a href="{{ route('admin.mahasiswa.index') }}" class="{{ request()->routeIs('admin.mahasiswa.*') ? 'aktif' : '' }}">Data Mahasiswa</a>
         <a href="{{ route('admin.dosen.index') }}" class="{{ request()->routeIs('admin.dosen.*') ? 'aktif' : '' }}">Data Dosen</a>
         <a href="{{ route('admin.mata-kuliah.index') }}" class="{{ request()->routeIs('admin.mata-kuliah.*') ? 'aktif' : '' }}">Mata Kuliah</a>
-        <span class="mati">Semester</span>
-        <span class="mati">Kelas &amp; Jadwal</span>
+        <a href="{{ route('admin.semester.index') }}" class="{{ request()->routeIs('admin.semester.*') ? 'aktif' : '' }}">Semester</a>
+        <a href="{{ route('admin.kelas.index') }}" class="{{ request()->routeIs('admin.kelas.*') ? 'aktif' : '' }}">Kelas &amp; Jadwal</a>
+        <a href="{{ route('admin.pengumuman.index') }}" class="{{ request()->routeIs('admin.pengumuman.*') ? 'aktif' : '' }}">Pengumuman</a>
+        <a href="{{ route('api.docs') }}">Dokumentasi API ↗</a>
         <form method="POST" action="{{ route('logout') }}">
             @csrf
             <button type="submit">Keluar</button>

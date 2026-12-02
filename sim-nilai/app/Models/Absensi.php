@@ -12,7 +12,7 @@ class Absensi extends Model
 {
     protected $table = 'absensi';
 
-    protected $fillable = ['kelas_id', 'mahasiswa_id', 'pertemuan_ke', 'tanggal', 'status'];
+    protected $fillable = ['kelas_id', 'pertemuan_id', 'mahasiswa_id', 'pertemuan_ke', 'tanggal', 'status'];
 
     public const STATUS = ['hadir', 'izin', 'sakit', 'alpa'];
 
@@ -28,5 +28,10 @@ class Absensi extends Model
     public function mahasiswa(): BelongsTo
     {
         return $this->belongsTo(Mahasiswa::class);
+    }
+
+    public function pertemuan(): BelongsTo
+    {
+        return $this->belongsTo(PertemuanKelas::class, 'pertemuan_id');
     }
 }
